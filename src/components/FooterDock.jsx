@@ -1,6 +1,10 @@
 import { useState, useEffect } from 'react';
+import { flushSync } from 'react-dom';
 import { Home, Folder, FileText, Sun, Moon } from 'lucide-react';
+import { buildInkKeyframes } from '../utils/inkReveal';
 import './FooterDock.css';
+
+const REVEAL_MS = 1400;
 
 const FooterDock = () => {
   const [theme, setTheme] = useState(() => {
@@ -13,8 +17,42 @@ const FooterDock = () => {
     localStorage.setItem('portfolio-theme', theme);
   }, [theme]);
 
-  const toggleTheme = () => {
-    setTheme(prev => prev === 'light' ? 'dark' : 'light');
+  const toggleTheme = (e) => {
+    const next = theme === 'light' ? 'dark' : 'light';
+    const apply = () => {
+      document.documentElement.setAttribute('data-theme', next);
+      flushSync(() => setTheme(next));
+    };
+
+    const canAnimate =
+      typeof document.startViewTransition === 'function' &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // No View Transitions support or reduced motion: switch instantly, no overrides.
+    if (!canAnimate) {
+      apply();
+      return;
+    }
+
+    // Reveal origin: the click point (or the button centre for keyboard activation).
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.detail === 0 ? rect.left + rect.width / 2 : e.clientX;
+    const y = e.detail === 0 ? rect.top + rect.height / 2 : e.clientY;
+
+    const transition = document.startViewTransition(apply);
+    transition.ready
+      .then(() => {
+        document.documentElement.animate(
+          buildInkKeyframes(x, y, window.innerWidth, window.innerHeight),
+          {
+            duration: REVEAL_MS,
+            easing: 'linear',
+            fill: 'forwards',
+            pseudoElement: '::view-transition-new(root)',
+          }
+        );
+      })
+      .catch(() => {});
   };
 
   return (

@@ -206,3 +206,20 @@
     display: none !important;
   }
 }
+
+
+/* Theme reveal (View Transitions API). Only targets the transition pseudo-elements,
+   so no existing page styles are touched. The reveal itself is animated from JS. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
