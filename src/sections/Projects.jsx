@@ -3,9 +3,62 @@ import './Projects.css';
 import Reveal from '../components/Reveal';
 import GithubContributions from '../components/GithubContributions';
 
-const CATEGORIES = ["All", "Systems", "AI", "Web App", "Tools"];
+const CATEGORIES = ["All", "Systems", "AI", "Mobile", "Web App", "Tools"];
 
 const projects = [
+  {
+    id: "justfit",
+    categories: ["Mobile"],
+    title: "JustFit",
+    fullTitle: "JustFit — Gym Management App",
+    kind: "Gym Management App",
+    highlight: "Runs a whole gym — members, plans, payments, attendance, fingerprint check-ins",
+    description: "A Flutter + Supabase app that runs a whole gym: branches, members, plans and memberships, payments and expenses, attendance, trainers and staff with role-based access, classes, reports (PDF/Excel with charts), notifications, subscription/trial, and a member portal. Fingerprint/face machine check-ins work live in the app. Backend: Node.js/Express + Supabase Edge Functions (TypeScript), PostgreSQL with row-level security.",
+    tags: ["Flutter", "Dart", "Riverpod", "GoRouter", "Supabase", "PostgreSQL", "Node.js", "Express", "TypeScript", "Next.js"],
+    actions: [
+      { label: "Download APK", href: "https://github.com/mah3shbishnoi/JustFit/releases/latest", variant: "secondary", icon: "download" },
+      { label: "GitHub", href: "https://github.com/mah3shbishnoi/JustFit", variant: "primary", icon: "github" }
+    ]
+  },
+  {
+    id: "krypton",
+    categories: ["AI", "Systems", "Mobile"],
+    title: "Krypton",
+    fullTitle: "Krypton — AI Audio Pendant",
+    kind: "AI Audio Pendant",
+    highlight: "Wearable pendant that turns audio into meeting notes, reminders and a daily summary",
+    description: "I built the whole application end-to-end as a freelancer: the Zephyr firmware and the Flutter app. A DIY AI audio pendant: the pendant records audio, and the app turns it into meeting notes, reminders, a daily summary, and tells up to 4 speakers apart. Firmware: Zephyr RTOS in C on Seeed XIAO nRF52840 Sense, BLE audio streaming, PDM mic, IMU sleep/wake, microSD self-test. App: Flutter with local voice activity detection, SQLite, hold-to-talk notes and reminders, daily recap, Memories search, and speaker diarization for up to 4 voices; speech recognition via Groq Whisper, Sarvam, or on-device Qwen3-ASR.",
+    tags: ["Flutter", "Dart", "Zephyr", "Embedded C", "BLE", "SQLite", "Python"],
+    images: [
+      "images/krypton/home.png",
+      "images/krypton/settings.png",
+      "images/krypton/reminder.png",
+      "images/krypton/Pendant.png"
+    ],
+    actions: [
+      { label: "Source Code", href: "https://github.com/mah3shbishnoi/krypton", variant: "primary", icon: "github" },
+      { label: "Download APK", href: "https://github.com/mah3shbishnoi/krypton/releases/latest", variant: "secondary", icon: "download" }
+    ]
+  },
+  {
+    id: "iron-eye",
+    categories: ["AI", "Systems", "Mobile"],
+    title: "Iron Eye",
+    fullTitle: "Iron Eye — AI Gym Coach",
+    kind: "AI Gym Coach",
+    highlight: "Phone-camera gym coach that counts only full, correct reps",
+    description: "I built the whole application end-to-end as a freelancer: the Zephyr firmware and the Flutter app. An AI gym coach app: Google ML Kit Pose Detection (33 landmarks) with a live skeleton overlay, joint-angle math and a rep state machine count squats, push-ups and bench presses — a rep only counts when the full movement is done. A BLE IMU sensor with Zephyr firmware adds barbell velocity, e1RM and fatigue tracking. Camera mode works without the sensor.",
+    tags: ["Flutter", "Dart", "Riverpod", "ML Kit", "Zephyr", "Embedded C", "BLE", "SQLite"],
+    images: [
+      "images/iron-eye/workout.png",
+      "images/iron-eye/recovery.png",
+      "images/iron-eye/workoutIMG.png"
+    ],
+    actions: [
+      { label: "Source Code", href: "https://github.com/mah3shbishnoi/Iron-Eyes", variant: "primary", icon: "github" },
+      { label: "Download APK", href: "https://github.com/mah3shbishnoi/Iron-Eyes/releases/latest", variant: "secondary", icon: "download" }
+    ]
+  },
   {
     id: "relay",
     categories: ["Systems"],
@@ -123,6 +176,68 @@ const projects = [
   }
 ];
 
+const ActionIcon = ({ kind }) => {
+  if (kind === "download") {
+    return (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <polyline points="7 10 12 15 17 10" />
+        <line x1="12" y1="15" x2="12" y2="3" />
+      </svg>
+    );
+  }
+  if (kind === "globe") {
+    return (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="12" r="10" />
+        <line x1="2" y1="12" x2="22" y2="12" />
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+      </svg>
+    );
+  }
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+      <path d="M9 18c-4.51 2-5-2-7-2"/>
+    </svg>
+  );
+};
+
+const ProjectImageGallery = ({ images, title }) => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const currentSrc = images[activeIndex] || images[0];
+
+  return (
+    <div className="project-gallery">
+      <div className="project-card-image-wrap project-gallery-stage">
+        <img
+          src={currentSrc}
+          alt={`${title} Preview ${activeIndex + 1}`}
+          className="project-card-image project-gallery-img"
+          loading="lazy"
+        />
+      </div>
+      {images.length > 1 && (
+        <div className="project-gallery-thumbs" role="tablist" aria-label={`${title} screenshots`}>
+          {images.map((src, idx) => (
+            <button
+              key={src}
+              type="button"
+              role="tab"
+              aria-selected={idx === activeIndex}
+              aria-label={`View ${title} screenshot ${idx + 1}`}
+              className={`project-gallery-thumb ${idx === activeIndex ? 'active' : ''}`}
+              onClick={() => setActiveIndex(idx)}
+            >
+              <img src={src} alt={`${title} thumbnail ${idx + 1}`} loading="lazy" />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
 const Projects = () => {
   const [activeCategory, setActiveCategory] = useState("All");
   const [selectedId, setSelectedId] = useState(projects[0].id);
@@ -153,7 +268,9 @@ const Projects = () => {
   const renderProjectCardContent = (project) => (
     <div className="project-detail-card">
       {/* Project Image Preview if available */}
-      {project.image && (
+      {project.images?.length > 0 ? (
+        <ProjectImageGallery key={project.id} images={project.images} title={project.title} />
+      ) : project.image ? (
         <div className="project-card-image-wrap">
           <img
             src={project.image}
@@ -162,7 +279,7 @@ const Projects = () => {
             loading="lazy"
           />
         </div>
-      )}
+      ) : null}
 
       {/* Detail Information */}
       <div className="project-detail-body">
@@ -186,36 +303,47 @@ const Projects = () => {
         </div>
 
         <div className="project-detail-actions">
-          {project.github && (
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="project-action-btn primary"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
-                <path d="M9 18c-4.51 2-5-2-7-2"/>
-              </svg>
-              <span>Source Code</span>
-              <span className="action-arrow">↗</span>
-            </a>
-          )}
-          {project.demo && (
-            <a
-              href={project.demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="project-action-btn secondary"
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="10" />
-                <line x1="2" y1="12" x2="22" y2="12" />
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-              </svg>
-              <span>{project.demoLabel || "Visit App"}</span>
-              <span className="action-arrow">↗</span>
-            </a>
+          {project.actions?.length > 0 ? (
+            project.actions.map((action) => (
+              <a
+                key={action.label}
+                href={action.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`project-action-btn ${action.variant || "primary"}`}
+              >
+                <ActionIcon kind={action.icon} />
+                <span>{action.label}</span>
+                <span className="action-arrow">↗</span>
+              </a>
+            ))
+          ) : (
+            <>
+              {project.github && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project-action-btn primary"
+                >
+                  <ActionIcon kind="github" />
+                  <span>Source Code</span>
+                  <span className="action-arrow">↗</span>
+                </a>
+              )}
+              {project.demo && (
+                <a
+                  href={project.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project-action-btn secondary"
+                >
+                  <ActionIcon kind="globe" />
+                  <span>{project.demoLabel || "Visit App"}</span>
+                  <span className="action-arrow">↗</span>
+                </a>
+              )}
+            </>
           )}
         </div>
       </div>

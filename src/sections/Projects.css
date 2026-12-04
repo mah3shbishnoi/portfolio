@@ -535,3 +535,69 @@
     transform: translateX(6px);
   }
 }
+
+/* Multi-image Project Gallery */
+.project-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.project-gallery-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-gallery-img {
+  object-fit: contain;
+  object-position: center;
+}
+
+.project-detail-card:hover .project-gallery-img {
+  transform: none;
+}
+
+.project-gallery-thumbs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.project-gallery-thumb {
+  width: 56px;
+  height: 40px;
+  padding: 2px;
+  border-radius: 8px;
+  border: 1.5px solid var(--glass-border);
+  background: rgba(0, 0, 0, 0.03);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+  opacity: 0.7;
+}
+
+[data-theme="dark"] .project-gallery-thumb {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.project-gallery-thumb:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+  border-color: rgba(0, 85, 255, 0.45);
+}
+
+.project-gallery-thumb.active {
+  opacity: 1;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 1px var(--accent-color);
+}
+
+.project-gallery-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 5px;
+  display: block;
+}
